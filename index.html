@@ -138,7 +138,7 @@ catch(err){$('status').textContent='อ่านไม่สำเร็จ ล�
 function local(msg){try{bills=JSON.parse(store.get('bills'))||[]}catch{bills=[]}ready=true;$('mode').textContent=msg;render()}
 
 async function loadFromSheet(){
-  if(!API_URL||API_URL.includes('วาง_URL')){
+  if(!API_URL||API_URL.includes('https://suttipampublic.github.io/japan-trip-bill/')){
     return local('โหมดเครื่องเดียว: ยังไม่ได้ใส่ URL Google Sheets');
   }
   $('mode').textContent='กำลังโหลดข้อมูลจาก Google Sheets…';
@@ -171,7 +171,7 @@ async function put(b){
 }
 
 async function removeBill(id){
-  if(!API_URL||API_URL.includes('วาง_URL')){
+  if(!API_URL||API_URL.includes('https://suttipampublic.github.io/japan-trip-bill/')){
     bills=bills.filter(x=>x.id!==id);
     store.set('bills',JSON.stringify(bills));
     render();
