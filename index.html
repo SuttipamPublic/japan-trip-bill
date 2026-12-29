@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>หารบิลทริปญี่ปุ่น</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef6fc;--card:#ffffff;--ink:#23345c;--mute:#5a6a8c;--line:#c9d8ec;--accent:#4a6da8;--on:#ffffff;--red:#b92f3e;--green:#1f7a4d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 0 10%,rgba(244,160,185,.28),transparent 45%),radial-gradient(circle at 100% 45%,rgba(120,165,215,.28),transparent 50%),radial-gradient(circle at 20% 100%,rgba(150,200,170,.25),transparent 45%),linear-gradient(#e8f4fc,#fff9f5) fixed;color:var(--ink);font:16px/1.5 Sarabun,system-ui,sans-serif}
+main{max-width:30rem;margin:auto;padding:12px}
+h1{font-size:1.3rem;margin:4px 0}
+h2{text-align:center;font-size:1.15rem;margin:8px}
+h3{margin:12px 0 6px;font-size:1rem}
+#art svg{display:block;width:100%;max-width:18rem;margin:auto}
+.grid{display:grid;gap:10px}
+#names{grid-template-columns:1fr 1fr}
+#tabs{grid-template-columns:1fr;gap:12px;margin:14px 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px;min-width:0;cursor:pointer}
+.big{padding:18px;font-size:1.15rem;font-weight:700;box-shadow:0 4px 0 var(--line)}
+.big:active{transform:translateY(3px);box-shadow:none}
+section{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px;margin:10px 0}
+input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;min-width:0}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent);flex:none}
+button.main,.on{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0}
+.grow{flex:1}
+.wrap{flex-wrap:wrap}
+small{color:var(--mute);display:block}
+label.f{display:block;margin:8px 0}
+label.f>*{width:100%}
+#names button{display:flex;flex-direction:column;align-items:center;background:var(--card);border-radius:26px;padding:12px;box-shadow:0 5px 0 var(--line)}
+#names button:active{transform:translateY(4px);box-shadow:none}
+#names button:last-child{grid-column:span 2}
+.face{font-size:2.6rem;line-height:1.3}
+#dots{display:flex;gap:6px;margin:10px 0}
+#dots span{flex:1;text-align:center;border-bottom:5px solid var(--line);font-size:.85rem}
+#dots span.now{border-color:var(--accent);font-weight:700}
+.wide{width:100%;margin-top:8px;padding:13px}
+label.photo{display:block;text-align:center;border:3px dashed var(--accent);border-radius:22px;padding:20px;font-size:1.1rem;cursor:pointer}
+.item{border-bottom:2px dashed var(--line);padding:6px 0}
+.big-num{font-size:1.5rem;font-weight:700;display:block}
+summary{cursor:pointer;padding:6px 0;color:var(--mute)}
+.pay{border-color:var(--accent)}
+.seg button{flex:1;line-height:1.3}
+.seg button small{color:inherit}
+
+/* UI หน้าสรุปยอดแบบใหม่ */
+.summary-hero{background:var(--accent);color:var(--on);border:none;text-align:center;padding:16px}
+.summary-hero small{color:var(--on);opacity:.9;margin-bottom:4px}
+.hero-thb{font-size:2rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.hero-jpy{font-size:1.1rem;opacity:.92;font-variant-numeric:tabular-nums}
+.bill-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.bill-row:last-child{border-bottom:none}
+.bill-info{min-width:0;flex:1}
+.bill-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bill-meta{font-size:.8rem;color:var(--mute);display:flex;gap:6px;align-items:center}
+.tag-deduct{background:#fce7ee;color:#b92f3e;padding:0 6px;border-radius:6px;font-size:.72rem;font-weight:700}
+.bill-amount{text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums}
+.amt-thb{font-weight:700;font-size:1rem;color:var(--red);line-height:1.2}
+.amt-jpy{font-size:.8rem;color:var(--green)}
+.amt-deduct .amt-thb{color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<div id="art"><svg viewBox="0 0 300 180" role="img" aria-label="ภูเขาไฟฟูจิสีน้ำ"><filter id="w" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter><g filter="url(#w)"><ellipse cx="150" cy="80" rx="135" ry="70" fill="#a9d3ee" opacity=".35"/><circle cx="232" cy="48" r="25" fill="#ee7b72" opacity=".75"/><path d="M15 150Q80 110 122 45Q150 32 178 45Q220 112 288 150Z" fill="#5f82bd" opacity=".7"/><path d="M45 150Q100 118 140 70Q190 125 255 150Z" fill="#3f5f9c" opacity=".35"/><path d="M122 45Q150 32 178 45L199 77L180 70L167 91L150 72L132 90L120 70L102 76Z" fill="#fff" opacity=".95"/><ellipse cx="150" cy="158" rx="135" ry="13" fill="#8cc4d6" opacity=".55"/><g fill="#f29ab4" opacity=".75"><circle cx="30" cy="38" r="15"/><circle cx="52" cy="30" r="11"/><circle cx="48" cy="52" r="9"/><circle cx="268" cy="120" r="13"/><circle cx="252" cy="133" r="8"/></g></g></svg></div>
+<div id="pick" hidden><h2>🌸 วันนี้ใครมาเที่ยวคะ 🌸</h2><div class="grid" id="names"></div></div>
+<div id="menu" hidden><h2 id="hello"></h2><div class="grid" id="tabs"></div><small id="mode" style="text-align:center">กำลังเชื่อมต่อ…</small></div>
+<select id="me" hidden></select>
+<button id="back" hidden>‹ เมนู</button>
+<div id="add" hidden><div id="dots"><span>1 ใบเสร็จ</span><span>2 รายการ</span><span>3 หารกัน</span></div>
+<div id="s1"><section><label class="photo">📸 แตะเพื่อถ่ายใบเสร็จ / สลิป<input type="file" id="photo" accept="image/*" hidden></label><small id="status" role="status"></small>
+<label class="f">ชื่อบิล<input id="title" placeholder="เช่น ราเมงมื้อเย็น 🍜"></label><label class="f">วันที่<input type="date" id="date"></label>
+<div class="row"><span>สกุลเงินในบิล</span><select id="cur" class="grow"><option value="JPY">เยน ¥</option><option value="THB">บาท ฿</option></select></div>
+<div class="row"><span>เรท 1¥ =</span><input id="rate" class="grow" type="number" step="0.0001" inputmode="decimal"><span>฿</span></div><small>กรอกเรทกสิกรตอนที่จ่าย</small></section>
+<button class="main wide" id="to2">ต่อไป: ตรวจรายการ</button></div>
+<div id="s2" hidden><section><h3>🧾 รายการในบิล</h3><small>รายการนี้ให้เพื่อนช่วยออกไหม? เลือกใต้แต่ละรายการ</small><div id="items"></div><button class="wide" id="addItem">+ เพิ่มรายการ</button></section>
+<button class="main wide" id="to3">ต่อไป: เลือกคนหาร</button><button class="wide" id="to1">ย้อนกลับ</button></div>
+<div id="s3" hidden><section><label class="f">💰 ใครจ่ายไปก่อน<select id="payer"></select></label></section>
+<section><h3>👯 หารกับใครบ้าง</h3><div class="row wrap" id="who"></div></section><section id="calc" role="status"></section>
+<button class="main wide" id="save">✅ ถูกต้อง บันทึกบิล</button><button class="wide" id="back2">ย้อนกลับ</button></div>
+</div>
+<div id="hist" hidden></div>
+<div id="sum" hidden></div>
+</main>
+<script>
+// 1. ใส่ URL Web App จาก Google Apps Script ที่นี่ (ลงท้ายด้วย /exec)
+const API_URL = 'วาง_URL_WEB_APP_ของคุณตรงนี้';
+
+const P=['พี่พล','พี่จูน','พี่เอ็ม','น้องแพม','พี่ตั้น','พี่เด่น','พี่โอ๊ต'],$=id=>document.getElementById(id);
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}}};
+let bills=[],items=[],who=new Set(P),sample=null,ready=false;
+const rate=()=>+$('rate').value||0;
+const fmtThb=t=>`฿${t.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+const fmt=(j,t)=>`${fmtThb(t)} (¥${Math.round(j).toLocaleString()})`;
+const conv=(v,b)=>b.cur==='JPY'?[v,v*b.rate]:[v/b.rate,v];
+const share=b=>b.items.filter(i=>i.split).reduce((s,i)=>s+i.price,0)/b.who.length;
+
+P.forEach(n=>{$('me').add(new Option(n));$('payer').add(new Option(n))});
+function tab(t){['pick','menu','add','hist','sum'].forEach(k=>$(k).hidden=k!==t);$('art').hidden=t!=='pick'&&t!=='menu';$('back').hidden=t==='pick';$('back').textContent=t==='menu'?'‹ เปลี่ยนชื่อ':'‹ เมนู';$('back').onclick=()=>tab(t==='menu'?'pick':'menu');scrollTo(0,0)}
+const FACE=Object.fromEntries(P.map((n,i)=>[n,['🐻','🐰','🐱','🐥','🐶','🐼','🦊'][i]])),face=n=>FACE[n]+' '+n;
+[...$('payer').options].forEach(o=>{o.value=o.text;o.text=face(o.value)});
+$('tabs').append(...[['add','📸 เพิ่มบิล'],['hist','📒 ประวัติ'],['sum','💴 สรุปยอด']].map(([k,v])=>el('button',{textContent:v,className:'big',onclick:()=>tab(k)})));
+$('names').append(...P.map(n=>el('button',{onclick:()=>{$('me').value=$('payer').value=n;$('hello').textContent=`สวัสดี ${face(n)}`;render();tab('menu')}},el('span',{className:'face',textContent:FACE[n]}),n)));
+function step(n){[1,2,3].forEach(i=>{$('s'+i).hidden=i!==n;$('dots').children[i-1].className=i===n?'now':''});calc();scrollTo(0,0)}
+$('to1').onclick=()=>step(1);$('back2').onclick=()=>step(2);
+$('to2').onclick=()=>rate()>0?step(2):$('status').textContent='กรุณากรอกเรทก่อนค่ะ';
+$('to3').onclick=()=>draft().items.length?step(3):alertItems();
+function alertItems(){$('to3').textContent='ใส่ราคาอย่างน้อย 1 รายการก่อนนะคะ'}
+function drawItems(){$('items').replaceChildren(...items.map((i,n)=>{const opt=(v,a,b)=>el('button',{className:i.split===v?'on':'',ariaPressed:i.split===v,onclick:()=>{i.split=v;drawItems()}},(i.split===v?'✓ ':'')+a,el('small',{textContent:b}));
+return el('div',{className:'item'},el('div',{className:'row'},el('input',{className:'grow',value:i.name,placeholder:'ชื่อรายการ',oninput:e=>i.name=e.target.value}),el('button',{textContent:'✕',ariaLabel:'ลบ',onclick:()=>{items.splice(n,1);drawItems()}})),
+el('div',{className:'row'},el('span',{textContent:'ราคา'}),el('input',{className:'grow',type:'number',value:i.price||'',inputMode:'decimal',oninput:e=>{i.price=+e.target.value||0;$('to3').textContent='ต่อไป: เลือกคนหาร'}})),
+el('div',{className:'row seg'},opt(true,'👯 หารกัน','ทุกคนที่เลือกช่วยออก'),opt(false,'🙅 ไม่หาร','คนจ่ายบิลออกเอง')))}))}
+function drawWho(){const all=who.size===P.length;$('who').replaceChildren(el('button',{textContent:all?'ล้างทั้งหมด':'เลือกทุกคน',onclick:()=>{who=new Set(all?[]:P);drawWho();calc()}}),...P.map(n=>el('button',{textContent:(who.has(n)?'✓ ':'')+face(n),className:who.has(n)?'on':'',onclick:()=>{who.has(n)?who.delete(n):who.add(n);drawWho();calc()}})))}
+function draft(){return{title:$('title').value.trim()||'บิล',date:$('date').value,cur:$('cur').value,rate:rate(),payer:$('payer').value,who:[...who],items:items.filter(i=>i.price),paid:{}}}
+function calc(){const b=draft(),sum=l=>l.reduce((a,i)=>a+i.price,0);
+if(!who.size||!b.rate){$('calc').textContent='เลือกคนหารอย่างน้อย 1 คนค่ะ';return}
+$('calc').replaceChildren(el('div',{textContent:`${b.title}: ยอดทั้งบิล ${fmt(...conv(sum(b.items),b))}`}),el('div',{textContent:`หาร ${who.size} คน คนละ`}),el('span',{className:'big-num',textContent:fmt(...conv(share(b),b))}),el('small',{textContent:`ของคนจ่ายเอง (ไม่หาร) ${fmt(...conv(sum(b.items.filter(i=>!i.split)),b))}`}))}
+$('payer').onchange=calc;
+$('addItem').onclick=()=>{items.push({name:'',price:0,split:true});drawItems()};
+
+$('photo').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+if(!sample){$('status').textContent='เครื่องนี้อ่านรูปอัตโนมัติไม่ได้ กรุณากรอกรายการเอง';return}
+$('status').textContent='กำลังอ่านใบเสร็จ…';
+try{const img=await createImageBitmap(f),s=Math.min(1,1600/Math.max(img.width,img.height)),c=el('canvas',{width:img.width*s,height:img.height*s});
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+const r=await sample.json('อ่านใบเสร็จหรือสลิปโอนเงินในรูป ตอบเป็น JSON เท่านั้น {"title":"ชื่อร้าน","date":"YYYY-MM-DD","cur":"JPY หรือ THB","items":[{"name":"ชื่อรายการภาษาไทย (ชื่อเดิมในวงเล็บ)","price":ราคารวมของบรรทัด}]} ผลรวม price ต้องเท่ายอดจ่ายจริง ถ้ามีภาษี ค่าบริการ หรือส่วนลดแยก ให้ใส่เป็นรายการของมันเอง สลิปโอนให้มีรายการเดียว',{images:[blob]});
+items=r.items.map(i=>({name:String(i.name),price:+i.price||0,split:true}));
+$('title').value=r.title||'';if(/^\d{4}-\d\d-\d\d$/.test(r.date))$('date').value=r.date;
+$('cur').value=r.cur==='THB'?'THB':'JPY';drawItems();step(2);$('status').textContent='อ่านแล้ว กรุณาตรวจยอดกับใบจริงอีกครั้ง'}
+catch(err){$('status').textContent='อ่านไม่สำเร็จ ลองถ่ายใหม่ให้ชัด หรือกรอกเอง'}e.target.value=''};
+
+function local(msg){try{bills=JSON.parse(store.get('bills'))||[]}catch{bills=[]}ready=true;$('mode').textContent=msg;render()}
+
+async function loadFromSheet(){
+  if(!API_URL||API_URL.includes('วาง_URL')){
+    return local('โหมดเครื่องเดียว: ยังไม่ได้ใส่ URL Google Sheets');
+  }
+  $('mode').textContent='กำลังโหลดข้อมูลจาก Google Sheets…';
+  try{
+    const res=await fetch(API_URL+'?t='+Date.now());
+    const data=await res.json();
+    bills=Array.isArray(data)?data:[];
+    ready=true;
+    $('mode').textContent='เชื่อมต่อ Google Sheets แล้ว (ใช้ร่วมกันได้)';
+    render();
+  }catch(err){
+    $('mode').textContent='⚠️ โหลดข้อมูลไม่สำเร็จ ลองรีเฟรชหน้าเว็บ';
+  }
+}
+
+async function put(b){
+  const i=bills.findIndex(x=>x.id===b.id);
+  i<0?bills.push(b):bills[i]=b;
+  render();
+  if(!API_URL||API_URL.includes('วาง_URL')){
+    if(!store.set('bills',JSON.stringify(bills)))$('mode').textContent='⚠️ เครื่องนี้เก็บประวัติไม่ได้';
+    return;
+  }
+  const res=await fetch(API_URL,{
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action:'put',bill:b})
+  });
+  if(!res.ok)throw new Error('Save failed');
+}
+
+async function removeBill(id){
+  if(!API_URL||API_URL.includes('วาง_URL')){
+    bills=bills.filter(x=>x.id!==id);
+    store.set('bills',JSON.stringify(bills));
+    render();
+    return;
+  }
+  const res=await fetch(API_URL,{
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action:'delete',id})
+  });
+  if(!res.ok)throw new Error('Delete failed');
+  bills=bills.filter(x=>x.id!==id);
+  render();
+}
+
+$('save').onclick=async()=>{const b=draft();if(!ready||!b.items.length||!b.who.length||!b.rate){$('calc').textContent=ready?'ต้องมีรายการ ราคา คนหาร และเรท':'รอเชื่อมต่อสักครู่แล้วลองใหม่';return}
+$('save').disabled=true;try{await put({id:'b'+Date.now(),...b});items=[{name:'',price:0,split:true}];$('title').value=$('status').textContent='';drawItems();step(1);tab('hist')}catch{$('calc').textContent='บันทึกไม่สำเร็จ ลองใหม่อีกครั้งค่ะ'}$('save').disabled=false};
+async function change(list){try{for(const b of list)await put(b)}catch{$('mode').textContent='⚠️ บันทึกไม่สำเร็จ'}}
+
+function render(){const me=$('me').value,sorted=[...bills].sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id));
+$('hist').replaceChildren(...sorted.map(b=>{const s=el('section',{},el('h3',{textContent:`${b.date} ${b.title}`}),el('small',{textContent:`${b.payer} จ่ายก่อน เรท ${b.rate}`}),el('small',{textContent:b.items.map(i=>`${i.name} ${i.price}${i.split?'':' (ไม่หาร)'}`).join(', ')}));
+b.who.filter(n=>n!==b.payer).forEach(n=>s.append(el('label',{className:'row'},el('input',{type:'checkbox',checked:!!b.paid[n],disabled:me!==b.payer,onchange:e=>change([{...b,paid:{...b.paid,[n]:e.target.checked}}])}),`${n} ${fmt(...conv(share(b),b))} ${b.paid[n]?'จ่ายแล้ว':'ค้าง'}`)));
+const del=el('button',{textContent:'ลบบิล',onclick:async()=>{if(del.textContent==='ลบบิล'){del.textContent='กดอีกครั้งเพื่อลบ';return}
+try{await removeBill(b.id)}catch{del.textContent='ลบไม่สำเร็จ'}}});s.append(del);return s}));
+if(!bills.length)$('hist').append(el('section',{textContent:'ยังไม่มีบิล เริ่มที่แท็บ “เพิ่มบิล”'}));
+
+const owe={};bills.forEach(b=>b.who.forEach(n=>{if(n===b.payer||b.paid[n])return;const[j,t]=conv(share(b),b),k=n+'|'+b.payer,o=owe[k]||(owe[k]=[0,0]);o[0]+=j;o[1]+=t}));
+const net=[];P.forEach(a=>P.forEach(c=>{const x=owe[a+'|'+c]||[0,0],y=owe[c+'|'+a]||[0,0],t=x[1]-y[1];if(t>.004)net.push({from:a,to:c,t,j:Math.max(0,x[0]-y[0])})}));
+
+const moneyStack=(j,t,isDeduct=false)=>
+  el('div',{className:`bill-amount ${isDeduct?'amt-deduct':''}`},
+    el('div',{className:'amt-thb',textContent:`${isDeduct?'-':''}${fmtThb(t)}`}),
+    el('div',{className:'amt-jpy',textContent:`¥${Math.round(j).toLocaleString()}`})
+  );
+
+const detail=x=>{
+  const rows=bills.flatMap(b=>[[x.from,x.to,false],[x.to,x.from,true]]
+    .filter(([d,c])=>b.payer===c&&b.who.includes(d)&&!b.paid[d])
+    .map(([,,isDeduct])=>el('div',{className:'bill-row'},
+      el('div',{className:'bill-info'},
+        el('div',{className:'bill-title',textContent:b.title}),
+        el('div',{className:'bill-meta'},
+          el('span',{textContent:b.date}),
+          isDeduct?el('span',{className:'tag-deduct',textContent:'หักออก'}):''
+        )
+      ),
+      moneyStack(...conv(share(b),b),isDeduct)
+    ))
+  );
+  return el('details',{},el('summary',{textContent:`ดูรายละเอียด ${rows.length} บิล`}),...rows);
+};
+
+const line=(label,x,cls)=>el('section',{className:cls},
+  el('div',{className:'bill-row',style:'border:none;padding:0 0 6px;'},
+    el('div',{className:'bill-title',style:'font-size:1.05rem;',textContent:label}),
+    moneyStack(x.j,x.t)
+  ),
+  detail(x)
+);
+
+const myOut=net.filter(x=>x.from===me);
+const totalOutT=myOut.reduce((s,x)=>s+x.t,0);
+const totalOutJ=myOut.reduce((s,x)=>s+x.j,0);
+const hero=el('section',{className:'summary-hero'},
+  el('small',{textContent:'ยอดสุทธิที่ฉันต้องโอนทั้งหมด (หักลบแล้ว)'}),
+  el('div',{className:'hero-thb',textContent:fmtThb(totalOutT)}),
+  el('div',{className:'hero-jpy',textContent:`≈ ¥${Math.round(totalOutJ).toLocaleString()}`})
+);
+
+const out=myOut.map(x=>line(`ต้องโอนให้ ${face(x.to)}`,x,'pay'));
+const inn=net.filter(x=>x.to===me).map(x=>{const c=line(`รอรับจาก ${face(x.from)}`,x,'');const btn=el('button',{className:'wide',textContent:'ได้รับเงินครบแล้ว',onclick:()=>{if(btn.textContent==='ได้รับเงินครบแล้ว'){btn.textContent='กดอีกครั้งเพื่อยืนยัน';return}
+change(bills.flatMap(b=>{const d=b.payer===me?x.from:b.payer===x.from?me:null;return d&&b.who.includes(d)&&!b.paid[d]?[{...b,paid:{...b.paid,[d]:true}}]:[]}))}});c.append(btn);return c});
+const groups=P.map(n=>[n,net.filter(x=>x.from===n)]).filter(g=>g[1].length);
+const text=groups.map(([n,r])=>`--${n}--\n`+r.map(x=>`${n} โอนให้ ${x.to} ${fmt(x.j,x.t)}`).join('\n')).join('\n\n')||'ไม่มียอดค้าง';
+const every=groups.map(([n,r])=>el('section',{},el('h3',{textContent:face(n)}),...r.map(x=>el('div',{className:'bill-row'},el('div',{className:'bill-info',textContent:`โอนให้ ${x.to}`}),moneyStack(x.j,x.t)))));
+const copy=el('button',{className:'wide',textContent:'📋 คัดลอกสรุปส่ง LINE',onclick:async()=>{try{await navigator.clipboard.writeText(text);copy.textContent='คัดลอกแล้ว'}catch{copy.after(el('div',{textContent:text,style:'white-space:pre-line;user-select:all'}))}}});
+$('sum').replaceChildren(el('h2',{textContent:`ยอดของ ${face(me)}`}),hero,el('h3',{textContent:'💸 ฉันต้องโอน'}),...(out.length?out:[el('small',{textContent:'ไม่มียอดต้องโอน 🎉'})]),el('h3',{textContent:'🐷 ฉันรอรับ'}),...(inn.length?inn:[el('small',{textContent:'ไม่มียอดรอรับ'})]),
+el('details',{},el('summary',{textContent:'ดูยอดของทุกคน'}),...every),copy)}
+
+$('date').value=new Date().toLocaleDateString('sv');$('rate').value=store.get('rate')||0.2098;
+$('rate').addEventListener('change',()=>store.set('rate',$('rate').value));
+items=[{name:'',price:0,split:true}];drawItems();drawWho();step(1);tab('pick');
+(async()=>{const c=window.claude;sample=c?await c.use('sample'):null;
+if(sample){const l=await sample.limits();if(!l.images)sample=null}})().catch(()=>sample=null);
+loadFromSheet();
+</script>
+</body>
+</html>
