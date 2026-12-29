@@ -87,7 +87,6 @@ summary{cursor:pointer;padding:6px 0;color:var(--mute)}
 <div id="sum" hidden></div>
 </main>
 <script>
-// 1. เอา URL Web App จาก Google Apps Script (ขึ้นต้นด้วย https://script.google.com/ และลงท้ายด้วย /exec) มาวางตรงนี้
 const API_URL = 'https://script.google.com/macros/s/1_0YH25hvSz8hv_sEbooGrpbepFzdY3qZ4foWaZncGpX2K_bXlTvt4kKE/exec';
 
 const P=['พี่พล','พี่จูน','พี่เอ็ม','น้องแพม','พี่ตั้น','พี่เด่น','พี่โอ๊ต'],$=id=>document.getElementById(id);
@@ -156,7 +155,7 @@ $('photo').onchange=async e=>{
     drawItems();step(2);
     $('status').textContent='อ่านแล้ว กรุณาตรวจยอดกับใบจริงอีกครั้ง';
   }catch(err){
-    $('status').textContent='อ่านไม่สำเร็จ ลองถ่ายใหม่ให้ชัด หรือกรอกเองค่ะ';
+    $('status').textContent='อ่านไม่สำเร็จ: '+(err.message||'ลองถ่ายใหม่ให้ชัด หรือกรอกเองค่ะ');
     console.error(err);
   }
   e.target.value='';
